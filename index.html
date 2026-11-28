@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charan Reddy Katta</title>
+<meta name="description" content="Charan Reddy Katta, software engineer working on data platforms and applied AI. Miami, Florida.">
+<meta property="og:title" content="Charan Reddy Katta">
+<meta property="og:description" content="Software engineer working on data platforms and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: personal, calm, confident; a short letter, not a pitch.
+   IDEA: a minimal personal homepage in the spirit of the reference: huge greeting, quiet sections.
+   PICTURE: a tall portrait beside the About text (initials panel until photo.jpg is added).
+   COLOUR and TYPE: pale cool ground, near-black ink, one electric blue for the name and links; Hanken Grotesk.
+   LAYOUT: wide 1400px frame, dark hairline rules between sections, two-column About. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f7fb,#0e1014);
+  --ink:light-dark(#111111,#eef0f4);
+  --soft:light-dark(#4b4f58,#aab0bb);
+  --mute:light-dark(#6b7080,#8c93a0);
+  --line:light-dark(#111111,#3a3f48);
+  --hair:light-dark(#dfe2ea,#252a32);
+  --chip:light-dark(#ffffff,#171a20);
+  --blue:light-dark(#2f5bff,#7c9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 max(6.5vw,20px)}
+h1,h2,h3{margin:0;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0 0 1.2em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg)}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:96px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.me{font-size:18px;font-weight:500}
+nav ul{display:flex;gap:2px 40px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-block;padding:10px 0;font-size:18px;transition:color .2s}
+nav ul a:hover{color:var(--blue)}
+
+/* hero */
+.hero{padding:clamp(72px,10vw,150px) 0 clamp(96px,11vw,150px);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(52px,10.5vw,144px);font-weight:700;line-height:1;letter-spacing:-.045em;margin-bottom:clamp(36px,5vw,60px)}
+.hero h1 .name{color:var(--blue)}
+.wave{display:inline-block;margin-left:.25em;font-size:.82em;transform-origin:70% 75%;animation:wave 2.6s ease-in-out .8s 2}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
+.lede{font-size:clamp(19px,1.9vw,24px);line-height:1.75;color:var(--soft);max-width:36em;margin:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px;margin-top:36px;font-size:17px}
+.loc{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.loc svg{width:15px;height:15px}
+.ext{border-bottom:1px solid var(--ink);padding:3px 0;transition:color .2s,border-color .2s}
+.ext:hover{color:var(--blue);border-color:var(--blue)}
+
+/* sections */
+section{padding:clamp(48px,6vw,72px) 0 clamp(80px,9vw,120px);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(40px,4.6vw,56px);font-weight:700;line-height:1.05;margin-bottom:clamp(36px,4.5vw,56px)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,375px) minmax(0,1fr);gap:clamp(36px,7vw,100px);align-items:start}
+.portrait{aspect-ratio:375/560;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--chip),var(--hair));display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .initials{font-size:72px;font-weight:700;letter-spacing:-.04em;color:var(--mute)}
+.about-text{font-size:clamp(17px,1.5vw,20px);line-height:2;color:var(--soft);padding-top:6px;max-width:46em}
+.about-text p{margin-bottom:1.5em}
+.about-text strong{color:var(--ink);font-weight:600}
+
+/* projects */
+.project{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 40px;padding:36px 0;border-top:1px solid var(--hair)}
+.project:first-child{border-top:0;padding-top:0}
+.project h3{font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.2}
+.view{font-size:17px;color:var(--blue);white-space:nowrap;padding:4px 0;align-self:center}
+.view span{display:inline-block;transition:transform .2s}
+.view:hover span{transform:translateX(5px)}
+.project p{grid-column:1/-1;color:var(--soft);max-width:52em;margin:8px 0 18px}
+.project .chips{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{font-size:14.5px;line-height:1;background:var(--chip);border:1px solid var(--hair);border-radius:999px;padding:9px 15px;white-space:nowrap}
+
+/* skills */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(36px,6vw,90px)}
+.group h3{font-size:20px;font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+
+/* footer */
+footer{padding:clamp(80px,11vw,150px) 0 48px}
+.talk{font-size:clamp(44px,8vw,104px);font-weight:700;letter-spacing:-.045em;line-height:1;display:inline-block;transition:color .2s}
+.talk:hover{color:var(--blue)}
+.contact{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:36px;font-size:17px}
+.contact .plain{color:var(--mute)}
+.copy{margin-top:96px;font-size:15px;color:var(--mute)}
+
+@media (max-width:820px){
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:300px}
+  .groups{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  nav .bar{min-height:72px}
+  nav ul{gap:2px 20px}
+  nav ul a{font-size:16px}
+  .project{grid-template-columns:minmax(0,1fr)}
+  .view{justify-self:start}
+  .chips li{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <div class="bar">
+      <a class="me" href="#top">Charan Reddy Katta</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="mailto:kcharanreddy2407@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <h1>Hi, I'm <span class="name">Charan.</span><span class="wave" aria-hidden="true">👋</span></h1>
+      <p class="lede">I'm a software engineer working on data platforms and applied AI. I build systems that read messy real-world documents, check their own answers, and leave the final call to a person.</p>
+      <div class="meta">
+        <span class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Miami, Florida</span>
+        <a class="ext" href="https://github.com/charanreddy9866">GitHub ↗</a>
+        <a class="ext" href="https://www.linkedin.com/in/charanreddykatta/">LinkedIn ↗</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>About</h2>
+      <div>
+        <div class="about-text">
+          <p>I build software that turns messy inputs into decisions people can trust.</p>
+          <p>Today I'm a <strong>Data &amp; AI Integration Engineer</strong>, shipping production LLM systems for document extraction and retrieval. In each one, the model's output is validated in code, uncertain cases go to a person, and every step is auditable.</p>
+          <p>I hold an <strong>M.S. in Computer Science from the New Jersey Institute of Technology (NJIT)</strong>, completed in 2025.</p>
+          <p>I work mainly in Python, SQL and FastAPI on Azure and AWS, with a focus on applied AI and backend systems where reliability matters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="projectList"></div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="groups" id="skillList"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="talk" href="mailto:kcharanreddy2407@gmail.com">Let's talk →</a>
+    <div class="contact">
+      <span class="plain">kcharanreddy2407@gmail.com</span>
+      <a class="ext" href="https://www.linkedin.com/in/charanreddykatta/">LinkedIn ↗</a>
+      <a class="ext" href="https://github.com/charanreddy9866">GitHub ↗</a>
+    </div>
+    <p class="copy">© 2026 Charan Reddy Katta</p>
+  </div>
+</footer>
+
+<script>
+{
+  const gh = 'https://github.com/charanreddy9866/';
+  const projects = [
+    {
+      name: 'IntakeGuard', url: 'https://intakeguard-demo.onrender.com',
+      text: 'Document intake for legal, insurance and healthcare teams, where a wrong answer has a cost. An LLM proposes what each scanned document is and whose it is. Guardrails check every answer and catch prompt injection, and nothing is filed until a person approves. Labelled evals gate every release.',
+      tags: ['Python', 'FastAPI', 'AI agents', 'Claude API', 'OpenAI API', 'Evals', 'SQLite', 'Docker', 'GitHub Actions']
+    },
+    {
+      name: 'Pincite', url: gh + 'Pincite',
+      text: 'A research assistant for litigation documents. It answers plain-English questions over depositions and exhibits with citations down to the page and quote, checks every quote against the source, and builds a timeline of events.',
+      tags: ['Python', 'FastAPI', 'Next.js', 'RAG', 'Hybrid search', 'OCR', 'Docker']
+    },
+    {
+      name: 'Tikkana AI', url: gh + 'Tikkana-AI',
+      text: 'A chat assistant you can hand a PDF to. It answers from the document with page citations and replies in English or Telugu. It is named after the 13th-century poet who translated the Mahabharata into Telugu.',
+      tags: ['Next.js', 'React', 'FastAPI', 'OpenAI API', 'Embeddings', 'Vercel', 'Render']
+    },
+    {
+      name: 'GiftFlow', url: 'https://giftflow-demo.streamlit.app',
+      text: 'Turns scanned donation checks into donor records. OCR and an LLM read each check, rules assign the fund and campaign, and a person approves every gift before it posts. Each gift is reconciled against the bank deposit and logged.',
+      tags: ['Python', 'Streamlit', 'OpenAI API', 'Tesseract OCR', 'Pydantic', 'pytest']
+    },
+    {
+      name: 'Lab App Admin Toolkit', url: gh + 'Lab-app-admin-toolkit',
+      text: 'Small, practical tools for supporting lab and business software in regulated environments. Includes server health checks, user access reviews, data-integrity checks in SQL, and patch validation that saves evidence for change records.',
+      tags: ['Python', 'SQL', 'Data integrity', 'Runbooks']
+    }
+  ];
+
+  const skills = [
+    ['Languages', ['Python', 'SQL', 'Java', 'JavaScript', 'TypeScript', 'R', 'Scala', 'HTML / CSS']],
+    ['Front end', ['React', 'Next.js', 'Dashboards', 'Responsive design']],
+    ['Back end and infrastructure', ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQL Server', 'Docker', 'Kubernetes', 'GitHub Actions', 'AWS', 'Azure', 'Render', 'Vercel']],
+    ['Data', ['Spark', 'Databricks', 'Kafka', 'Microsoft Fabric', 'Azure Data Factory', 'Synapse', 'Power BI', 'Tableau']],
+    ['AI and ML', ['LLM integration', 'Structured output', 'RAG', 'Embeddings', 'Evals', 'Claude API', 'OpenAI API', 'Prompt engineering', 'scikit-learn', 'TensorFlow']],
+    ['Certifications', ['DP-600 Fabric Analytics Engineer', 'PL-300 Power BI Data Analyst']]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const chips = list => `<ul class="chips">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+
+  document.getElementById('projectList').innerHTML = projects.map(p => `
+    <article class="project">
+      <h3>${esc(p.name)}</h3>
+      <a class="view" href="${esc(p.url)}">View project <span>→</span></a>
+      <p>${esc(p.text)}</p>
+      ${chips(p.tags)}
+    </article>`).join('');
+
+  document.getElementById('skillList').innerHTML = skills.map(([name, list]) => `
+    <div class="group"><h3>${esc(name)}</h3>${chips(list)}</div>`).join('');
+}
+</script>
+</body>
+</html>
